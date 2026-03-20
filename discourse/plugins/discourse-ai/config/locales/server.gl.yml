@@ -1,0 +1,64 @@
+# WARNING: Never edit this file.
+# It will be overwritten when translations are pulled from Crowdin.
+#
+# To work with us on translations, join this project:
+# https://translate.discourse.org/
+
+gl:
+  reports:
+    overall_sentiment:
+      yaxis: "Data"
+    emotion_neutral:
+      title: "\U0001F610 Neutro"
+  discourse_ai:
+    tools:
+      presets:
+        image_generation_custom:
+          name: "Personalizado"
+    ai_bot:
+      tool_summary:
+        search: "Buscar"
+        time: "Hora"
+      close_topic:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      unlist_topic:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      delete_topic:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      edit_tags:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      edit_category:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+          category_not_found: "Non foi posíbel atopar a categoría."
+      set_topic_timer:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      set_slow_mode:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      move_posts:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+      assign:
+        errors:
+          not_found: "Non foi posíbel atopar o tema."
+    reviewables:
+      ai_tool_action:
+        approve:
+          title: "Aprobar"
+        reject:
+          title: "Rexeitar"
+    sentiment:
+      reports:
+        post_emotion:
+          neutral: "Neutro \U0001F610"
+        sentiment_analysis:
+          neutral: "Neutro"
+    ai_staff_action_logger:
+      updated: "actualizado"
+      removed: "retirado"

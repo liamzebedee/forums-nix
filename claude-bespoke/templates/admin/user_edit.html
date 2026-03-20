@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="fw"><h2 style="margin-top:0">Edit {{ target.username }}</h2><form method="post">
+<label>Display</label><input type="text" name="display_name" value="{{ target.display_name }}" required>
+<label>Role</label>
+<select name="role">
+  <option value="member"{% if target.role == "member" %} selected{% endif %}>member</option>
+  <option value="moderator"{% if target.role == "moderator" %} selected{% endif %}>moderator</option>
+  <option value="admin"{% if target.role == "admin" %} selected{% endif %}>admin</option>
+</select>
+<label>Badges</label><input type="text" name="badges" value="{{ badge_str }}">
+<label>Password</label><input type="password" name="new_password">
+<button class="btn" type="submit">Save</button>
+</form></div>
+{% endblock content %}

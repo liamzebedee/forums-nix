@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+  <div class="flash err">{{ error }}</div>
+{% endif %}
+{% if success %}
+  <div class="flash ok">{{ success }}</div>
+{% endif %}
+<div class="fw"><h2>Settings</h2><form method="post">
+<label>Display Name</label><input type="text" name="display_name" value="{{ user.display_name }}" required maxlength="50">
+<label>Email</label><input type="email" name="email" value="{{ user.email }}" required>
+<label>Avatar URL</label><input type="text" name="avatar_url" value="{{ user.avatar_url }}" placeholder="https://...">
+<label>Bio</label><textarea name="bio">{{ user.bio }}</textarea>
+<label>Links (one/line)</label><textarea name="links" rows="3">{{ user.links }}</textarea>
+<hr style="margin:10px 0;border:none;border-top:1px solid var(--border)">
+<label>New Password</label><input type="password" name="new_password">
+<label>Confirm</label><input type="password" name="new_password2">
+<button class="btn" type="submit">Save</button>
+</form></div>
+{% endblock content %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="fw"><form method="post"><h2 style="margin-top:0">Edit</h2>
+<label>Name</label><input type="text" name="name" value="{{ board.name }}" required>
+<label>Slug</label><input type="text" name="slug" value="{{ board.slug }}" required pattern="[a-z0-9-]+">
+<label>Desc</label><input type="text" name="description" value="{{ board.description }}">
+<label>Cat</label><input type="text" name="category" value="{{ board.category }}">
+<hr style="margin:10px 0;border:none;border-top:1px solid var(--border)">
+<h3>Perms</h3>
+<table class="adm">
+  <tr><th>Role</th><th>Read</th><th>Post</th><th>Msg</th></tr>
+  {% for p in perms %}
+  <tr>
+    <td>{{ p.role }}</td>
+    <td><input type="checkbox" name="perm_{{ p.role }}_read" {% if p.can_read %}checked{% endif %}></td>
+    <td><input type="checkbox" name="perm_{{ p.role }}_post" {% if p.can_post %}checked{% endif %}></td>
+    <td><input type="checkbox" name="perm_{{ p.role }}_comment" {% if p.can_comment %}checked{% endif %}></td>
+  </tr>
+  {% endfor %}
+  <tr><td>admin</td><td colspan="3" style="color:#888;font-size:11px">Always</td></tr>
+</table>
+<button class="btn" type="submit">Save</button>
+<a href="/admin/boards/{{ board.id }}/delete" class="btn dng" onclick="return confirm('Delete?')">Delete</a>
+</form></div>
+{% endblock content %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+  <div class="flash err">{{ error }}</div>
+{% endif %}
+<div class="fw"><h2>Create Account</h2><form method="post">
+<label>Username</label><input type="text" name="username" required pattern="[A-Za-z0-9_]{3,20}" placeholder="3-20 letters, numbers, underscores">
+<label>Display Name</label><input type="text" name="display_name" required maxlength="50" placeholder="How others will see you">
+<label>Email</label><input type="email" name="email" required placeholder="your@email.com">
+<label>Password</label><input type="password" name="password" required minlength="8" placeholder="At least 8 characters">
+<label>Confirm Password</label><input type="password" name="password2" required minlength="8" placeholder="Repeat your password">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;"><button class="btn" type="submit">Create Account</button> <a href="/login">Already have an account?</a></div>
+</form></div>
+{% endblock content %}

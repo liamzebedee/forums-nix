@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile">
+  <div class="ps">
+    <img src="{{ avatar_url }}" alt="">
+    <div>
+      <b>{{ profile.display_name }}</b>
+      <span class="username">@{{ profile.username }}</span>
+      <span class="pr {{ profile.role }}">{{ profile.role }}</span>
+      {% for badge in profile.badges %}
+        <span class="pb">{{ badge }}</span>
+      {% endfor %}
+      <div class="stats">
+        Posts: {{ profile.post_count }}<br>Joined: {{ profile.created_at }}<br>Last seen: {{ profile.last_seen }}
+      </div>
+    </div>
+  </div>
+  <div class="pmain">
+    {% if user and user.id == profile.id %}
+      <div style="float:right"><a href="/settings" class="btn sm">Edit Profile</a></div>
+    {% endif %}
+    {% if bio_html %}
+      <h3>About</h3>
+      <div class="bio">{{ bio_html | safe }}</div>
+    {% endif %}
+    {% if links | length > 0 %}
+      <h3>Links</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {% for link in links %}
+          <a href="{{ link }}" rel="nofollow" target="_blank" style="background:var(--bg2);padding:4px 10px;border-radius:4px;font-size:13px;">{{ link }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <hr class="divider">
+    <h3>Recent Activity</h3>
+    {% if recent | length > 0 %}
+      {% for p in recent %}
+      <div style="font-size:13px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <a href="/t/{{ p.thread_id }}#p{{ p.id }}"><b>{{ p.thread_title }}</b></a>
+        <div style="color:var(--fg3);font-size:12px;margin-top:2px">
+          in <a href="/b/{{ p.board_slug }}">{{ p.board_name }}</a> · {{ p.created_at }}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--fg3);">No posts yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock content %}

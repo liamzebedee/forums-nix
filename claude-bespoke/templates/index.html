@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+{% if cats | length == 0 %}
+  <div class="empty-state">
+    <svg viewBox="0 0 24 24" style="width:48px;height:48px;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <p>No boards yet.</p>
+    {% if user and user.role == "admin" %}
+      <p><a href="/admin/boards" class="btn">Create Board</a></p>
+    {% endif %}
+  </div>
+{% endif %}
+{% for cat in cats %}
+  <section class="listing-section">
+  <div class="cat">{{ cat.name }}</div>
+  <table class="f">
+    <tr><th style="width:55%">Forum</th><th class="n">Topics</th><th class="n">Posts</th><th class="l">Last Post</th></tr>
+    {% for b in cat.boards %}
+    <tr>
+      <td>
+        <div class="board-row">
+          <div class="board-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="board-info">
+            <h3><a href="/b/{{ b.slug }}">{{ b.name }}</a></h3>
+            <p>{{ b.description }}</p>
+          </div>
+        </div>
+      </td>
+      <td class="n">{{ b.thread_count }}</td>
+      <td class="n">{{ b.post_count }}</td>
+      <td class="l">
+        {% if b.last_user and b.last_display %}
+          <div class="last-post-cell">
+            <a href="/u/{{ b.last_user }}">{{ b.last_display }}</a>
+            <span>{{ b.last_post_at | default(value="-") }}</span>
+          </div>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  </section>
+{% endfor %}
+{% endblock content %}

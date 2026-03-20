@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0">
+  <h2 style="font-size:18px;margin:0">Notifications</h2>
+  {% if notifs | length > 0 %}
+    <form method="post" action="/notifications/read-all"><button class="btn sm">Mark Read</button></form>
+  {% endif %}
+</div>
+<div style="background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden">
+  {% for n in notifs %}
+    <div class="notif{% if not n.read %} unread{% endif %}">
+      <a href="/u/{{ n.from_username }}" style="font-weight:bold">{{ n.from_display }}</a>
+      replied in <a href="/t/{{ n.thread_id }}#p{{ n.post_id }}">{{ n.thread_title }}</a>
+      <span style="color:#888">· {{ n.created_at }}</span>
+    </div>
+  {% endfor %}
+  {% if notifs | length == 0 %}
+    <div style="padding:16px;text-align:center;color:#888">None</div>
+  {% endif %}
+</div>
+{{ pager_html | safe }}
+{% endblock content %}

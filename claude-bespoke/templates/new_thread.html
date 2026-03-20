@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+  <div class="flash err">{{ error }}</div>
+{% endif %}
+<div class="fw"><h2>New Topic in {{ board.name }}</h2><form method="post">
+<label>Title</label><input type="text" name="title" required maxlength="200">
+<label>Content</label>
+<div class="ed-bar">
+  <button type="button" onclick="edIns('nc','**','**')"><b>B</b></button>
+  <button type="button" onclick="edIns('nc','*','*')"><i>I</i></button>
+  <button type="button" onclick="edIns('nc','~~','~~')"><s>S</s></button>
+  <button type="button" onclick="edIns('nc','[','](url)')">Link</button>
+  <button type="button" onclick="edIns('nc','![','](url)')">Img</button>
+  <button type="button" onclick="edIns('nc','`','`')">Code</button>
+  <button type="button" onclick="edIns('nc','\n```\n','\n```\n')">Pre</button>
+  <button type="button" onclick="edIns('nc','> ','')">Quote</button>
+</div>
+<textarea name="content" id="nc" class="ed-ta" rows="8" required></textarea>
+<button class="btn" type="submit">Create</button>
+</form></div>
+{% endblock content %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex;gap:16px;margin:10px 0">
+  <div style="flex:1">
+    <h2 style="font-size:16px;margin-bottom:8px">Boards</h2>
+    <table class="adm">
+      <tr><th>Name</th><th>Slug</th><th>Cat</th><th></th></tr>
+      {% for b in boards %}
+      <tr>
+        <td><a href="/b/{{ b.slug }}">{{ b.name }}</a></td>
+        <td>{{ b.slug }}</td>
+        <td>{{ b.category }}</td>
+        <td><a href="/admin/boards/{{ b.id }}/edit" class="btn sm">Edit</a></td>
+      </tr>
+      {% endfor %}
+      {% if boards | length == 0 %}
+        <tr><td colspan="4" style="color:#888;padding:12px">None</td></tr>
+      {% endif %}
+    </table>
+  </div>
+  <div style="min-width:280px">
+    <div class="fw" style="margin:0">
+      <h3 style="margin-top:0">New</h3>
+      <form method="post" action="/admin/boards">
+        <label>Name</label><input type="text" name="name" required>
+        <label>Slug</label><input type="text" name="slug" required pattern="[a-z0-9-]+">
+        <label>Desc</label><input type="text" name="description">
+        <label>Cat</label><input type="text" name="category" value="General">
+        <button class="btn" type="submit">Create</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div style="margin-top:8px"><a href="/admin/users" class="btn sm">Users</a></div>
+{% endblock content %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="font-size:16px;margin-bottom:8px">Users ({{ total }})</h2>
+{{ pager_html | safe }}
+<table class="adm">
+  <tr><th>User</th><th>Role</th><th>Posts</th><th>Joined</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td><a href="/u/{{ u.username }}">{{ u.username }}</a></td>
+    <td>{{ u.role }}</td>
+    <td>{{ u.post_count }}</td>
+    <td>{{ u.created_at }}</td>
+    <td><a href="/admin/users/{{ u.id }}/edit" class="btn sm">Edit</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{{ pager_html | safe }}
+<div style="margin-top:8px"><a href="/admin/boards" class="btn sm">Boards</a></div>
+{% endblock content %}

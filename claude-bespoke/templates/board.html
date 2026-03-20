@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Board</div>
+    <h1>{{ board.name }}</h1>
+    <p>{{ board.description }}</p>
+  </div>
+  {% if can_post %}
+    <a href="/b/{{ board.slug }}/new" class="btn">Ask Question</a>
+  {% endif %}
+</div>
+
+<div class="list-toolbar">
+  {{ pager_html | safe }}
+</div>
+
+<div class="thread-list thread-table">
+  <div class="thread-head">
+    <div class="thread-head-stats">Replies</div>
+    <div class="thread-head-main">Topic</div>
+    <div class="thread-head-last">Activity</div>
+  </div>
+  {% for t in threads %}
+  <div class="thread-item{% if t.pinned %} sticky{% endif %}">
+    <div class="thread-votes">
+      <span class="count">{{ t.reply_count }}</span>
+      <span class="label">replies</span>
+    </div>
+    <div class="thread-status">
+      {% if t.pinned %}
+        <span title="Pinned">Pinned</span>
+      {% elif t.locked %}
+        <span title="Locked">Locked</span>
+      {% else %}
+        <span>Open</span>
+      {% endif %}
+    </div>
+    <div class="thread-main">
+      <a href="/t/{{ t.id }}" class="thread-title">{{ t.title }}</a>
+      <div class="thread-meta">
+        <span>asked by <a href="/u/{{ t.username }}">{{ t.display_name }}</a></span><span class="sep">·</span><span>{{ t.created_at }}</span>
+      </div>
+    </div>
+    <div class="thread-last">
+      {% if t.last_user %}
+        <div class="activity-stack">
+          <span class="time">{{ t.last_post_at }}</span>
+          <a href="/u/{{ t.last_user }}">{{ t.last_display }}</a>
+        </div>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% if threads | length == 0 %}
+  <div class="empty-state">
+    <p>No topics yet. Be the first to start a discussion!</p>
+    {% if can_post %}
+      <p style="margin-top:16px"><a href="/b/{{ board.slug }}/new" class="btn">Start a Topic</a></p>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{{ pager_html | safe }}
+{% endblock content %}

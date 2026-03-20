@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+  <div class="flash err">{{ error }}</div>
+{% endif %}
+<div class="fw"><h2>Welcome Back</h2><form method="post">
+<label>Username</label><input type="text" name="username" required autofocus placeholder="Enter your username">
+<label>Password</label><input type="password" name="password" required placeholder="Enter your password">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;"><button class="btn" type="submit">Login</button> <a href="/register">Need an account?</a></div>
+</form></div>
+{% endblock content %}

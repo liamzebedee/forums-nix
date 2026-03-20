@@ -1,0 +1,70 @@
+# WARNING: Never edit this file.
+# It will be overwritten when translations are pulled from Crowdin.
+#
+# To work with us on translations, join this project:
+# https://translate.discourse.org/
+
+sv:
+  reports:
+    overall_sentiment:
+      yaxis: "Datum"
+    emotion_neutral:
+      title: "\U0001F610 Neutralt"
+  discourse_ai:
+    tools:
+      presets:
+        image_generation_custom:
+          name: "Anpassad"
+    ai_bot:
+      tool_summary:
+        search: "Sök"
+        time: "Tid"
+        summarize: "Sammanfatta"
+      tool_help:
+        delete_topic: "Ta bort ett ämne"
+      close_topic:
+        errors:
+          not_found: "Ämnet hittades inte."
+      unlist_topic:
+        errors:
+          not_found: "Ämnet hittades inte."
+      delete_topic:
+        errors:
+          not_found: "Ämnet hittades inte."
+      edit_tags:
+        errors:
+          not_found: "Ämnet hittades inte."
+      edit_category:
+        errors:
+          not_found: "Ämnet hittades inte."
+          category_not_found: "Kategorin hittades inte."
+      set_topic_timer:
+        errors:
+          not_found: "Ämnet hittades inte."
+      set_slow_mode:
+        errors:
+          not_found: "Ämnet hittades inte."
+      move_posts:
+        errors:
+          not_found: "Ämnet hittades inte."
+      assign:
+        errors:
+          not_found: "Ämnet hittades inte."
+    reviewables:
+      ai_tool_action:
+        approve:
+          title: "Godkänn"
+        reject:
+          title: "Avvisa"
+    summarization:
+      chat:
+        no_targets: "Det fanns inga meddelanden under den valda perioden."
+    sentiment:
+      reports:
+        post_emotion:
+          neutral: "Neutralt \U0001F610"
+        sentiment_analysis:
+          neutral: "Neutralt"
+    ai_staff_action_logger:
+      updated: "uppdaterade"
+      removed: "borttagen"

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header thread-page-header">
+  <div>
+    <div class="eyebrow">Thread</div>
+    <h1>{{ thread.title }}</h1>
+  </div>
+</div>
+
+{% if modp %}
+<div class="action-bar">
+  <form method="post" action="/t/{{ thread.id }}/pin"><button type="submit" title="{% if thread.pinned %}Un-{% endif %}pin">📌 {% if thread.pinned %}Unpin{% else %}Pin{% endif %}</button></form>
+  <form method="post" action="/t/{{ thread.id }}/lock"><button type="submit" title="{% if thread.locked %}Un-{% endif %}lock">🔒 {% if thread.locked %}Unlock{% else %}Lock{% endif %}</button></form>
+  <form method="post" action="/t/{{ thread.id }}/delete" onsubmit="return confirm('Delete this thread?')"><button type="submit" title="Delete">🗑️ Delete</button></form>
+</div>
+{% endif %}
+
+{{ pager_html | safe }}
+
+{% for p in posts %}
+<div class="post" id="p{{ p.id }}">
+  <div class="pu">
+    <img src="{{ p.avatar }}" class="pa" alt="">
+    <div class="info">
+      <a href="/u/{{ p.username }}" class="pn">{{ p.display_name }}</a>
+      <div class="user-meta-row">
+        <span class="pr {{ p.role }}">{{ p.role }}</span>
+        {% for badge in p.badges %}
+          <span class="pb">{{ badge }}</span>
+        {% endfor %}
+      </div>
+      <div class="pm">
+        <div><span>Posts</span><strong>{{ p.post_count }}</strong></div>
+        <div><span>Joined</span><strong>{{ p.joined }}</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="pb2">
+    <div class="ph">
+      <div class="post-head-main">
+        <span>{{ p.created_at }}</span>
+      </div>
+      <span class="post-head-actions">
+        <a href="/t/{{ thread.id }}#p{{ p.id }}" class="post-num">#{{ p.num }}</a>
+        {% if modp and p.num > 1 %}
+          · <form method="post" action="/p/{{ p.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this post?')"><button style="background:none;border:none;color:var(--warn);cursor:pointer;font-size:12px;">Delete</button></form>
+        {% endif %}
+      </span>
+    </div>
+    <div class="pc">{{ p.content_html | safe }}</div>
+  </div>
+</div>
+{% endfor %}
+
+{{ pager_html | safe }}
+
+{% if can_comment and not thread.locked %}
+<div class="reply-box">
+  <h3>Reply</h3>
+  <form method="post" action="/t/{{ thread.id }}/reply">
+    <div class="ed-bar">
+      <button type="button" onclick="edIns('reply','**','**')" title="Bold"><b>B</b></button>
+      <button type="button" onclick="edIns('reply','*','*')" title="Italic"><i>I</i></button>
+      <button type="button" onclick="edIns('reply','~~','~~')" title="Strike"><s>S</s></button>
+      <button type="button" onclick="edIns('reply','[','](url)')">Link</button>
+      <button type="button" onclick="edIns('reply','![','](url)')">Image</button>
+      <button type="button" onclick="edIns('reply','`','`')">Code</button>
+      <button type="button" onclick="edIns('reply','\n```\n','\n```\n')">Block</button>
+      <button type="button" onclick="edIns('reply','> ','')">Quote</button>
+    </div>
+    <textarea name="content" id="reply" class="ed-ta" rows="6" placeholder="Write your reply..." required></textarea>
+    <div style="margin-top:12px"><button class="btn" type="submit">Post Reply</button></div>
+  </form>
+</div>
+{% elif thread.locked %}
+  <div class="locked-notice">🔒 This thread has been locked by a moderator.</div>
+{% endif %}
+{% endblock content %}
